@@ -31,7 +31,7 @@ export const vi = {
   },
   stats: [
     { value: "4+", label: "Năm kinh nghiệm" },
-    { value: "10", label: "Dự án" },
+    { value: "11", label: "Dự án" },
     { value: "1.5+", label: "Năm làm PM / PO" },
   ],
   projects: {
@@ -39,12 +39,14 @@ export const vi = {
     subheading: "",
     filters: {
       all: "Tất cả",
+      personal: "Dự án cá nhân",
       tourism: "Cổng du lịch",
       ecommerce: "Thương mại điện tử",
       realestate: "Bất động sản",
       media: "Truyền thông / Sự kiện",
     },
     categoryLabels: {
+      personal: "Dự án cá nhân",
       tourism: "Cổng du lịch",
       ecommerce: "Thương mại điện tử",
       realestate: "Bất động sản",
@@ -58,7 +60,59 @@ export const vi = {
     details: "Xem chi tiết",
     close: "Đóng",
     visit: "Mở trang web",
+    showMore: "Xem thêm",
     items: [
+      {
+        slug: "tobill",
+        name: "Tobill",
+        url: "https://expense.tobihub.io.vn",
+        category: "personal",
+        tagline: "Ứng dụng chia tiền nhóm: ghi hoá đơn, biết ngay ai nợ ai và gạch nợ bằng VietQR",
+        description:
+          "Ứng dụng web chia sẻ chi phí cho nhóm bạn, gia đình, đồng nghiệp: ghi hoá đơn, chia phần cho từng người (kể cả khách chưa có tài khoản), theo dõi công nợ và gạch nợ qua QR chuyển khoản. Hỗ trợ nhiều loại tiền tệ, AI tự điền số tiền từng người từ ảnh hoặc giọng nói, tự ghi nhận thanh toán khi tiền về qua SePay và thông báo đẩy. pnpm workspace gồm API NestJS và web Next.js, kèm bộ tài liệu Docusaurus.",
+        period: "06/2026 – 11/2026",
+        role: "Tự lên ý tưởng & phát triển toàn bộ (Solo)",
+        teamSize: "",
+        responsibilities: [
+          "Ý tưởng và kiến trúc: tự lên ý tưởng sản phẩm, viết đặc tả trước khi code cho từng tính năng lớn (Docusaurus: kiến trúc, CSDL, 15 spec, 13 bộ kịch bản kiểm thử); pnpm workspace NestJS 11 + Next.js 16; Prisma 7 + PostgreSQL, soft-delete toàn hệ thống, tiền lưu BigInt theo đơn vị nhỏ nhất (ISO 4217).",
+          "Nghiệp vụ chia tiền: nhóm, lời mời, thành viên và khách chưa có tài khoản (chuyển nợ của khách sang thành viên trong một transaction); hoá đơn chia đều hoặc tuỳ chỉnh từng người, gạch nợ theo từng phần chia, tính nợ ròng theo cặp; chỉ chủ nợ được sửa hoá đơn của mình, có vai trò siêu quản trị xử lý khi chủ nợ ngừng hoạt động.",
+          "Đa tiền tệ và thanh toán: mỗi hoá đơn một loại tiền, nợ ghi theo tiền gốc, chỉ quy đổi sang VND khi chuyển khoản theo tỷ giá bán Vietcombank (cron lấy hằng ngày, lưu lịch sử); QR VietQR; liên kết SePay riêng cho từng chủ nợ: webhook HMAC-SHA256 qua URL riêng, job đối soát 5 phút một lần, tiền về đúng mã thì tự gạch nợ và báo con nợ.",
+          "AI tự điền số tiền: chọn ảnh / chụp ảnh / nói, OpenRouter (model đọc ảnh, tự chuyển model dự phòng) tách cặp tên + số tiền rồi khớp gần đúng với thành viên; giọng nói qua Web Speech API (vi-VN), im lặng 2 giây tự gửi, có Sửa / Hoàn tác; ảnh được thu nhỏ trên trình duyệt, sharp xoay theo EXIF và không lưu lại.",
+          "Thông báo: hàng đợi BullMQ + Redis, ghi trạng thái từng lần gửi trong DB, sweeper mỗi phút gom lại việc bị kẹt; email SMTP (template handlebars), push FCM qua service worker, chuông thông báo trong app, nội dung theo ngôn ngữ của người nhận.",
+          "Bảo mật và vận hành: Better Auth (mật khẩu, Google OAuth, magic link, quên mật khẩu), cookie dùng chung domain cha, audit log đăng nhập; helmet, rate limit cho auth / upload / phản hồi; ảnh chuyển WebP 3 cỡ bằng sharp, job đêm dọn ảnh mồ côi; GitHub Actions chạy lint, typecheck, unit + e2e (Jest / Supertest) rồi deploy: web trên Vercel, API bằng Docker Compose trên VPS sau nginx + Let's Encrypt; trang hướng dẫn sử dụng viết bằng MDX.",
+        ],
+        tech: [
+          "Next.js",
+          "NestJS",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma",
+          "Redis",
+          "BullMQ",
+          "TailwindCSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "next-intl",
+          "Better Auth",
+          "Firebase Cloud Messaging",
+          "OpenRouter",
+          "Web Speech API",
+          "VietQR",
+          "SePay",
+          "sharp",
+          "Swagger",
+          "Jest",
+          "Docusaurus",
+          "GitHub Actions",
+          "Docker",
+          "Vercel",
+          "nginx",
+        ],
+      },
       {
         slug: "netfoto",
         name: "NetSpace Foto",
@@ -67,7 +121,7 @@ export const vi = {
         tagline: "Hệ thống ảnh sự kiện: tìm lại mọi bức ảnh của mình chỉ với một tấm selfie",
         description:
           "Nền tảng ảnh sự kiện thiết kế cho tới khoảng 100.000 ảnh mỗi sự kiện: ban tổ chức tạo album, mời nhiếp ảnh gia tải ảnh thẳng lên S3; hệ thống tự nhận diện khuôn mặt bằng mô hình AI chạy nội bộ (không gọi API bên ngoài) và đóng watermark; người tham dự tìm ảnh của mình bằng một tấm selfie (không được lưu lại) và có thể gửi thêm ảnh của mình. Monorepo pnpm gồm 4 ứng dụng: web công khai, CMS, API NestJS và dịch vụ ML FastAPI.",
-        period: "10/2026 – nay",
+        period: "10/2026 – 11/2026",
         role: "Fullstack Developer",
         teamSize: "3 thành viên",
         responsibilities: [
@@ -114,7 +168,7 @@ export const vi = {
         tagline: "Sàn bất động sản tin đăng xác thực: Người thật – Nhà thật – Giá thật – Ảnh thật",
         description:
           "Sàn thương mại điện tử bất động sản kết nối môi giới với người mua, người thuê qua tin đăng đã xác thực, với hơn 60.000 tin trên toàn quốc. Một codebase Next.js + Payload CMS gồm cả trang người dùng, công cụ cho môi giới/doanh nghiệp và hệ thống quản trị.",
-        period: "03/2026 – 10/2026",
+        period: "03/2026 – 11/2026",
         role: "Fullstack Developer & Product Owner",
         teamSize: "6 thành viên",
         responsibilities: [
@@ -286,7 +340,7 @@ export const vi = {
     items: [
       {
         company: "Công ty Cổ phần Công nghệ & Truyền thông Digital Space",
-        period: "03/2026 – 10/2026",
+        period: "03/2026 – 11/2026",
         roles: [
           {
             title: "Developer + Product Owner",
@@ -405,6 +459,9 @@ export const vi = {
           "Shadcn/ui",
           "TanStack Query",
           "Zustand",
+          "React Hook Form",
+          "Zod",
+          "next-intl",
           "GSAP",
         ],
       },
@@ -429,6 +486,8 @@ export const vi = {
           "Google reCAPTCHA",
           "Telegram Bot",
           "Amplitude",
+          "OpenRouter",
+          "Firebase Cloud Messaging",
         ],
       },
       {
@@ -437,6 +496,7 @@ export const vi = {
         items: [
           "Better Auth (Email OTP)",
           "OAuth (Google)",
+          "Magic link",
           "2FA TOTP",
           "Passkey (WebAuthn)",
           "RBAC",
@@ -445,9 +505,22 @@ export const vi = {
       {
         name: "Kiểm thử & Giám sát",
         icon: "/icons/activity.svg",
-        items: ["Vitest", "Playwright", "pytest", "k6", "Sentry", "Bull Board"],
+        items: [
+          "Vitest",
+          "Playwright",
+          "pytest",
+          "Jest",
+          "Supertest",
+          "k6",
+          "Sentry",
+          "Bull Board",
+        ],
       },
-      { name: "Cloud & DevOps", icon: "/icons/cloud.svg", items: ["AWS S3", "imgproxy", "Docker"] },
+      {
+        name: "Cloud & DevOps",
+        icon: "/icons/cloud.svg",
+        items: ["AWS S3", "imgproxy", "Docker", "GitHub Actions", "Vercel", "nginx"],
+      },
       {
         name: "Quản lý mã nguồn & Công cụ",
         icon: "/icons/git-branch.svg",

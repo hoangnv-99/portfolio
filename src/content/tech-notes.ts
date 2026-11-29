@@ -1,5 +1,6 @@
 // Personal interview notes, shown as tooltips only when NEXT_PUBLIC_APP_ENV=dev.
-// Every project-specific statement is verified against the nhadat-247-web or netfoto codebase.
+// Every project-specific statement is verified against the nhadat-247-web, netfoto or
+// tob_group_expense (Tobill) codebase.
 export type TechNote = { summary: string; followUps?: { q: string; a: string }[] };
 
 const noDoubleCredit =
@@ -112,6 +113,34 @@ export const techNotes: Record<string, TechNote> = {
         a: "Cookie phiên đặt trên COOKIE_DOMAIN (crossSubDomainCookies), tên cookie có COOKIE_PREFIX riêng mỗi môi trường để prod và dev không đá phiên nhau. CMS và web proxy /api/* về cùng origin nên không cần SameSite=None.",
       },
     ],
+  },
+  OpenRouter: {
+    summary:
+      "Cổng gọi nhiều model AI qua một API kiểu OpenAI chat completions. Ở Tobill dùng model free có đọc ảnh để tách cặp tên + số tiền từ ảnh ghi chú / tin nhắn hoặc từ câu nói, trả JSON {items: [{memberId, name, amount}]}. Danh sách model nằm trong env OPENROUTER_MODEL; có nhiều model thì gửi mảng models để OpenRouter tự chuyển sang model dự phòng. Thiếu API key thì endpoint báo chưa cấu hình, app vẫn chạy.",
+    followUps: [
+      {
+        q: "Sao model khớp đúng người?",
+        a: "Prompt gửi danh sách ứng viên đánh số \"1\", \"2\"… thay cho UUID, vì model chép số ngắn chính xác hơn; backend đổi lại thành groupMemberId và bỏ id lạ. Prompt dạy cách đọc \"120k\", \"1tr2\", \"một triệu rưỡi\" và khớp tên gần đúng (không dấu, viết tắt); không chắc thì trả memberId null để người dùng tự điền.",
+      },
+      {
+        q: "Sao dùng model free?",
+        a: "Tính năng chỉ để giảm gõ tay, kết quả chỉ điền sẵn ô và người dùng vẫn sửa được, validation lúc lưu giữ nguyên. Model free có thể bị gỡ bất cứ lúc nào nên tên model để trong env, đổi không cần sửa code.",
+      },
+    ],
+  },
+  "Firebase Cloud Messaging": {
+    summary:
+      "Dịch vụ push notification của Google. Ở Tobill là kênh thứ hai của hàng đợi thông báo (sau email), để báo người dùng khi app đang đóng: backend gửi bằng firebase-admin, trình duyệt đăng ký token qua Firebase JS SDK + service worker rồi POST lên /users/me/devices. Token báo không còn hiệu lực (registration-token-not-registered…) thì bị gỡ.",
+    followUps: [
+      {
+        q: "Sao gửi data-only?",
+        a: "Nếu gửi kèm khối notification thì Firebase SDK trong service worker tự vẽ một thông báo và service worker của app vẽ thêm một bản, mỗi push hiện hai lần. Nên title / body nằm trong data và chỉ onBackgroundMessage vẽ; tab đang mở nhận qua onMessage.",
+      },
+    ],
+  },
+  "Web Speech API": {
+    summary:
+      "API nhận dạng giọng nói có sẵn trong trình duyệt, miễn phí. Ở Tobill dùng ngôn ngữ vi-VN để người dùng đọc \"Việt 120 nghìn, Trung 80 nghìn\"; văn bản nhận được gửi lên backend, cùng model OpenRouter tách tên + số tiền. Im lặng 2 giây thì tự dừng và gửi, 8 giây không nghe gì thì báo không nghe thấy, tối đa 60 giây. Trình duyệt không hỗ trợ (Firefox) thì ẩn nút mic.",
   },
 };
 
@@ -269,6 +298,70 @@ export const responsibilityNotes: Record<string, TechNote[]> = {
         {
           q: "Telegram có bị spam khi cả sự kiện lỗi không?",
           a: "Không. Cùng một lỗi chỉ gửi một lần mỗi 10 phút, toàn hệ thống tối đa 10 tin mỗi cửa sổ; lỗi bị nuốt được đếm và tin sau ghi \"đã lặp N lần\". Nội dung được che dữ liệu nhạy cảm và cắt ngắn; tin xếp hàng gửi, không bao giờ retry.",
+        },
+      ],
+    },
+  ],
+  tobill: [
+    {
+      summary:
+        "Dự án cá nhân, chạy thật tại expense.tobihub.io.vn. Mỗi tính năng lớn có một spec trong docs/docs/specs ghi quyết định đã chốt, thiết kế và khối \"Trạng thái\" ghi lại chỗ bản thi công lệch đặc tả; docs/docs/testing có 13 bộ kịch bản kiểm thử theo mảng nghiệp vụ. Code đi qua pull request trên GitHub. Enum lưu DB dùng giá trị chuỗi khớp đúng constants của frontend nên hai phía không cần map.",
+      followUps: [
+        {
+          q: "Sao tiền lưu BigInt?",
+          a: "Tránh lỗi số thực và tràn Int. Mỗi số tiền lưu theo đơn vị nhỏ nhất của cột currency (VND là đồng, USD là cent, KWD là 1/1000), frontend format bằng BigInt chứ không qua số thực.",
+        },
+      ],
+    },
+    {
+      summary:
+        "Người tạo hoá đơn là người ứng tiền và là chủ nợ (creditor); mỗi người tham gia có một phần chia (share). Gạch nợ theo từng share: một lần trả có thể gạch nhiều hoá đơn nhưng mỗi share phải gạch trọn, không trả một phần. Khách là group_members loại guest, trạng thái OWING / SETTLED / CLEAR suy ra từ hoá đơn, chỉ CLEAR mới xoá được.",
+      followUps: [
+        {
+          q: "Sao lại siết quyền hoá đơn?",
+          a: "Trước đó chủ nhóm sửa được hoá đơn của người khác. Refactor đổi thống nhất thuật ngữ sang creditor / debtor trên code, schema, i18n và chỉ cho chủ nợ thao tác trên hoá đơn của mình; cờ isSuperAdmin là lối thoát khi chủ nợ ngừng dùng app, có ma trận kiểm thử riêng cho các thao tác của siêu quản trị.",
+        },
+      ],
+    },
+    {
+      summary:
+        "Tỷ giá lấy từ XML công khai của Vietcombank (cột Bán), cron lúc 8:30 giờ VN và thử lại mỗi giờ, lưu thành snapshot có lịch sử; snapshot quá 24 giờ thì không dùng để quy đổi. Lúc trả, backend báo giá (quote) và ghi nhận thanh toán kèm đúng rateId của báo giá đó. Mô hình SePay port từ NetFoto, nhưng đổi từ một tài khoản nhận cấu hình bằng env sang mỗi chủ nợ một liên kết lưu trong DB; tiền đi thẳng từ con nợ sang chủ nợ, app không thu hộ.",
+      followUps: [
+        {
+          q: "Xác thực webhook SePay thế nào?",
+          a: "Mỗi liên kết có URL webhook riêng theo token. Chữ ký X-SePay-Signature = HMAC-SHA256(Secret Key, \"{timestamp}.{body thô}\"), lệch đồng hồ quá 300 giây thì từ chối. Webhook ký đúng đầu tiên chuyển liên kết từ pending sang active; đổi Secret Key thì về lại pending.",
+        },
+        {
+          q: "Webhook bị lỡ thì sao?",
+          a: "SePay chỉ retry trong khoảng 5 giờ, nên job 5 phút một lần gọi API giao dịch của SePay để đối soát (cần API token, không bắt buộc). Tiền về chỉ tự gạch khi khớp mã và đủ tiền; mã yêu cầu thanh toán sống 24 giờ. Giao dịch không khớp mã nào của app thì không báo ai, vì tài khoản cá nhân nhận đủ thứ tiền.",
+        },
+      ],
+    },
+    {
+      summary:
+        "Ba nút cạnh tiêu đề \"Số tiền tùy chỉnh\": Chọn ảnh, Chụp ảnh (chỉ hiện trên thiết bị cảm ứng, mở thẳng camera sau) và Nói. Ảnh được thu về cạnh dài 1568 px ngay trên trình duyệt vì ảnh điện thoại gốc thường quá 5 MB; backend dùng sharp xoay theo EXIF, giữ trong bộ nhớ rồi gửi model, không ghi đĩa. Mỗi lần quét ô của người khớp bị ghi đè và ô Tổng được tính lại để phần của mình không âm.",
+    },
+    {
+      summary:
+        "Trước đây gửi mail đồng bộ trong request và nuốt lỗi nên không biết mail có tới không. Giờ mọi lần gửi là một row notification_deliveries có trạng thái; worker BullMQ chiếm row bằng UPDATE có điều kiện (CAS) để hai bên không gửi trùng. Thêm kênh FCM chỉ cần thêm một class sender, không đổi bảng hay worker.",
+      followUps: [
+        {
+          q: "Redis chết thì sao?",
+          a: "Sweeper chạy mỗi phút, có hai vòng: gửi các row pending chưa ai đụng và lấy lại các row kẹt ở processing / retrying quá 15 phút. Nó gọi thẳng worker.deliver() chứ không đưa lại vào hàng, nên vẫn gửi được khi không có Redis. Magic link vẫn gửi đồng bộ vì token sống quá ngắn.",
+        },
+      ],
+    },
+    {
+      summary:
+        "Web chạy trên Vercel, API + PostgreSQL + Redis chạy Docker Compose trên VPS, nginx giữ SSL bằng Let's Encrypt. Upload ảnh tách hai bước: POST /uploads chuyển ảnh sang WebP 320 / 768 / 1920 px, sau đó module nghiệp vụ gắn path vào bảng attachments trong cùng transaction; job lúc 00:30 xoá file không còn gắn với gì. Rate limit bằng @nestjs/throttler: upload 30 lần / 10 phút, phản hồi 5 lần / giờ mỗi người. Workflow GitHub Actions chạy lint, typecheck, 48 file unit test và 20 file e2e trên Postgres thật, build web và image Docker, rồi deploy qua SSH.",
+      followUps: [
+        {
+          q: "Sao web và API phải chung domain?",
+          a: "Phiên Better Auth nằm trong cookie. Web ở xxx.vercel.app còn API ở domain khác thì cookie thành third-party, Safari và Brave chặn mặc định. Đặt web ở expense.tobihub.io.vn, API ở api-expense.tobihub.io.vn và set cookie cho domain cha .tobihub.io.vn thì hai bên cùng site, trình duyệt nào cũng nhận.",
+        },
+        {
+          q: "Sao API không chạy serverless?",
+          a: "Ảnh hoá đơn ghi thẳng ra đĩa, mà filesystem của serverless không bền nên ảnh sẽ mất; Prisma cần giữ connection pool, mở pool mỗi lần gọi sẽ cạn max_connections của Postgres. Ngoài ra API còn worker BullMQ và các cron (tỷ giá, đối soát SePay, sweeper, dọn ảnh) cần một tiến trình chạy liên tục.",
         },
       ],
     },

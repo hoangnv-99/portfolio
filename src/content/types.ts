@@ -1,6 +1,6 @@
 export type Locale = "vi" | "en";
 
-export type ProjectCategory = "tourism" | "ecommerce" | "realestate" | "media";
+export type ProjectCategory = "tourism" | "ecommerce" | "realestate" | "media" | "personal";
 
 export type Project = {
   slug: string;
@@ -68,6 +68,7 @@ export type Dictionary = {
     details: string;
     close: string;
     visit: string;
+    showMore: string;
     items: Project[];
   };
   experience: {

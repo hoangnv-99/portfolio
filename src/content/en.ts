@@ -31,7 +31,7 @@ export const en = {
   },
   stats: [
     { value: "4+", label: "Years of experience" },
-    { value: "10", label: "Projects" },
+    { value: "11", label: "Projects" },
     { value: "1.5+", label: "Years as PM / PO" },
   ],
   projects: {
@@ -40,12 +40,14 @@ export const en = {
       "A verified-listing real estate marketplace, official tourism portals for provincial Departments of Tourism, plus outsourced tourism and e-commerce systems.",
     filters: {
       all: "All",
+      personal: "Personal projects",
       tourism: "Tourism portals",
       ecommerce: "E-commerce",
       realestate: "Real estate",
       media: "Media / Event photos",
     },
     categoryLabels: {
+      personal: "Personal project",
       tourism: "Tourism portal",
       ecommerce: "E-commerce",
       realestate: "Real estate",
@@ -59,7 +61,59 @@ export const en = {
     details: "View details",
     close: "Close",
     visit: "Open website",
+    showMore: "Show more",
     items: [
+      {
+        slug: "tobill",
+        name: "Tobill",
+        url: "https://expense.tobihub.io.vn",
+        category: "personal",
+        tagline: "Group expense app: log bills, see who owes whom and settle up via VietQR",
+        description:
+          "A web app for sharing expenses among friends, family and coworkers: log bills, split them per person (including guests without an account), track balances and settle debts with bank-transfer QR codes. It supports multiple currencies, AI auto-fill of each person's amount from a photo or voice, automatic payment confirmation via SePay when money arrives, and push notifications. A pnpm workspace with a NestJS API and a Next.js web app, plus Docusaurus project docs.",
+        period: "06/2026 – 11/2026",
+        role: "Creator & Solo Fullstack Developer",
+        teamSize: "",
+        responsibilities: [
+          "Idea and architecture: came up with the product and wrote a spec before coding each major feature (Docusaurus: architecture, database, 15 specs, 13 test-scenario suites); pnpm workspace with NestJS 11 + Next.js 16; Prisma 7 + PostgreSQL, system-wide soft delete, money stored as BigInt in minor units (ISO 4217).",
+          "Expense-sharing domain: groups, invites, members and guests without an account (moving a guest's debt to a member inside one transaction); even or custom per-person splits, settling debts share by share, net balances per pair; only the creditor can edit their own bills, with a super-admin role for when a creditor goes inactive.",
+          "Multi-currency and payments: one currency per bill, debts kept in the original currency and converted to VND only for bank transfers at the Vietcombank sell rate (fetched daily by cron, history kept); VietQR codes; per-creditor SePay links: HMAC-SHA256 webhooks on a unique URL, a reconcile job every 5 minutes, and a matching transfer settles the debt and notifies the debtor automatically.",
+          "AI auto-fill of amounts: pick a photo / take a photo / speak, then OpenRouter (vision models with automatic fallback) extracts name + amount pairs and fuzzy-matches them to members; voice via the Web Speech API (vi-VN) auto-submits after 2 seconds of silence, with Edit / Undo; images are downscaled in the browser, EXIF-rotated with sharp and never stored.",
+          "Notifications: a BullMQ + Redis queue that records each delivery's status in the DB, with a sweeper every minute reclaiming stuck jobs; SMTP email (handlebars templates), FCM push via a service worker, an in-app notification bell, content in each recipient's language.",
+          "Security and operations: Better Auth (password, Google OAuth, magic link, password reset) with cookies on the parent domain and a sign-in audit log; helmet, rate limiting for auth / uploads / feedback; images converted to WebP in 3 sizes with sharp, plus a nightly orphan-image cleanup job; GitHub Actions runs lint, typecheck, unit + e2e tests (Jest / Supertest), then deploys the web app to Vercel and the API via Docker Compose on a VPS behind nginx + Let's Encrypt; an in-app user guide written in MDX.",
+        ],
+        tech: [
+          "Next.js",
+          "NestJS",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma",
+          "Redis",
+          "BullMQ",
+          "TailwindCSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "next-intl",
+          "Better Auth",
+          "Firebase Cloud Messaging",
+          "OpenRouter",
+          "Web Speech API",
+          "VietQR",
+          "SePay",
+          "sharp",
+          "Swagger",
+          "Jest",
+          "Docusaurus",
+          "GitHub Actions",
+          "Docker",
+          "Vercel",
+          "nginx",
+        ],
+      },
       {
         slug: "netfoto",
         name: "NetSpace Foto",
@@ -68,7 +122,7 @@ export const en = {
         tagline: "Event photo system: find all your photos with a single selfie",
         description:
           "An event photo platform built for up to about 100,000 photos per event: organizers create albums and invite photographers to upload straight to S3; the system detects faces with AI models running in-house (no external APIs) and applies watermarks; attendees find their own photos with a selfie (never stored) and can contribute photos of their own. A pnpm monorepo of four apps: public web, CMS, a NestJS API and a FastAPI ML service.",
-        period: "10/2026 – present",
+        period: "10/2026 – 11/2026",
         role: "Fullstack Developer",
         teamSize: "3 members",
         responsibilities: [
@@ -116,7 +170,7 @@ export const en = {
           "Verified-listing real estate marketplace: real people, real homes, real prices, real photos",
         description:
           "A real estate marketplace connecting brokers with buyers and renters through verified listings, with 60,000+ listings nationwide. A single Next.js + Payload CMS codebase covering the public site, broker/business tools and the admin system.",
-        period: "03/2026 – 10/2026",
+        period: "03/2026 – 11/2026",
         role: "Fullstack Developer & Product Owner",
         teamSize: "7 members",
         responsibilities: [
@@ -288,7 +342,7 @@ export const en = {
     items: [
       {
         company: "Digital Space Technology & Communications Joint Stock Company",
-        period: "03/2026 – 10/2026",
+        period: "03/2026 – 11/2026",
         roles: [
           {
             title: "Programming Technician + Product Owner",
@@ -407,6 +461,9 @@ export const en = {
           "Shadcn/ui",
           "TanStack Query",
           "Zustand",
+          "React Hook Form",
+          "Zod",
+          "next-intl",
           "GSAP",
         ],
       },
@@ -431,6 +488,8 @@ export const en = {
           "Google reCAPTCHA",
           "Telegram Bot",
           "Amplitude",
+          "OpenRouter",
+          "Firebase Cloud Messaging",
         ],
       },
       {
@@ -439,6 +498,7 @@ export const en = {
         items: [
           "Better Auth (Email OTP)",
           "OAuth (Google)",
+          "Magic link",
           "2FA TOTP",
           "Passkey (WebAuthn)",
           "RBAC",
@@ -447,9 +507,22 @@ export const en = {
       {
         name: "Testing & Monitoring",
         icon: "/icons/activity.svg",
-        items: ["Vitest", "Playwright", "pytest", "k6", "Sentry", "Bull Board"],
+        items: [
+          "Vitest",
+          "Playwright",
+          "pytest",
+          "Jest",
+          "Supertest",
+          "k6",
+          "Sentry",
+          "Bull Board",
+        ],
       },
-      { name: "Cloud & DevOps", icon: "/icons/cloud.svg", items: ["AWS S3", "imgproxy", "Docker"] },
+      {
+        name: "Cloud & DevOps",
+        icon: "/icons/cloud.svg",
+        items: ["AWS S3", "imgproxy", "Docker", "GitHub Actions", "Vercel", "nginx"],
+      },
       {
         name: "Version Control & Tools",
         icon: "/icons/git-branch.svg",
