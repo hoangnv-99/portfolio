@@ -6,44 +6,56 @@ import { isDevEnv } from "@/content/profile";
 import { responsibilityNotes, type TechNote, techNotes } from "@/content/tech-notes";
 import type { Dictionary, Project, ProjectCategory } from "@/content/types";
 import { ButtonLink } from "./ui/ButtonLink";
+import { ScrollArea, ScrollBar } from "./ui/scroll-area";
 
 type Filter = "all" | ProjectCategory;
 type Labels = Dictionary["projects"];
-const filters: Filter[] = ["all", "tourism", "ecommerce", "realestate", "media"];
+const filters: Filter[] = ["all", "personal", "tourism", "ecommerce", "realestate", "media"];
 const CARD_TECH_LIMIT = 3;
+const PROJECT_LIMIT = 6;
 
 export function ProjectGrid({ labels }: { labels: Labels }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
   const items = filter === "all" ? labels.items : labels.items.filter((p) => p.category === filter);
+  const visible = expanded ? items : items.slice(0, PROJECT_LIMIT);
 
   return (
     <>
-      <div role="group" className="mt-8 flex flex-wrap justify-center gap-2">
-        {filters.map((f) => {
-          const count =
-            f === "all" ? labels.items.length : labels.items.filter((p) => p.category === f).length;
-          const active = f === filter;
-          return (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setFilter(f)}
-              className={`h-12 rounded-[6px] px-6 text-body font-medium transition duration-300 ${
-                active
-                  ? "bg-primary-500 text-white"
-                  : "text-fg-soft hover:bg-tint hover:text-primary-500"
-              }`}
-            >
-              {labels.filters[f]} ({count})
-            </button>
-          );
-        })}
-      </div>
+      <ScrollArea className="mt-8 w-full">
+        <div role="group" className="mx-auto flex w-max gap-2 pb-3">
+          {filters.map((f) => {
+            const count =
+              f === "all"
+                ? labels.items.length
+                : labels.items.filter((p) => p.category === f).length;
+            const active = f === filter;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setFilter(f);
+                  setExpanded(false);
+                }}
+                className={`h-12 shrink-0 rounded-[6px] px-6 text-body font-medium whitespace-nowrap transition duration-300 ${
+                  active
+                    ? "bg-primary-500 text-white"
+                    : "text-fg-soft hover:bg-tint hover:text-primary-500"
+                }`}
+              >
+                {labels.filters[f]} ({count})
+              </button>
+            );
+          })}
+        </div>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>
 
       <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((project) => (
+        {visible.map((project) => (
           <li
             key={project.slug}
             onClick={() => setSelected(project)}
@@ -118,6 +130,18 @@ export function ProjectGrid({ labels }: { labels: Labels }) {
           </li>
         ))}
       </ul>
+
+      {!expanded && items.length > PROJECT_LIMIT && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="inline-flex h-12 items-center justify-center rounded-[6px] border border-primary-500 bg-surface px-6 text-body font-semibold text-primary-500 transition duration-300 hover:bg-primary-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+          >
+            {labels.showMore} ({items.length - PROJECT_LIMIT})
+          </button>
+        </div>
+      )}
 
       <ProjectDialog project={selected} labels={labels} onClose={() => setSelected(null)} />
     </>
