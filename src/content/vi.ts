@@ -170,7 +170,7 @@ export const vi = {
           "Sàn thương mại điện tử bất động sản kết nối môi giới với người mua, người thuê qua tin đăng đã xác thực, với hơn 60.000 tin trên toàn quốc. Một codebase Next.js + Payload CMS gồm cả trang người dùng, công cụ cho môi giới/doanh nghiệp và hệ thống quản trị.",
         period: "03/2026 – 11/2026",
         role: "Fullstack Developer & Product Owner",
-        teamSize: "6 thành viên",
+        teamSize: "7 thành viên",
         responsibilities: [
           "Phân tích nghiệp vụ, chốt scope với stakeholder, quản lý backlog và điều phối sprint theo Scrum.",
           "Thiết kế kiến trúc một codebase Next.js + Payload CMS + PostgreSQL, xây trang quản trị riêng có phân quyền RBAC.",
@@ -346,15 +346,24 @@ export const vi = {
             title: "Developer + Product Owner",
             groups: [
               {
+                label: "Product Owner (40%)",
                 items: [
-                  "Thu thập, phân tích yêu cầu nghiệp vụ, làm rõ và chốt scope với stakeholder.",
-                  "Quản lý product backlog, viết user story, ưu tiên tính năng và lập kế hoạch sprint theo Scrum.",
-                  "Điều phối các Scrum ceremony (sprint planning, daily, review, retrospective), ước lượng effort và theo dõi tiến độ.",
-                  "Phát triển, tích hợp và tối ưu các tính năng frontend và backend.",
-                  "Thiết kế cơ sở dữ liệu, xây dựng API và tích hợp dịch vụ bên thứ ba.",
-                  "Kiểm thử, review code, sửa lỗi và đảm bảo chất lượng sản phẩm.",
-                  "Nghiệm thu tính năng, điều phối triển khai và theo dõi hiệu năng sau phát hành.",
-                  "Kiểm soát thay đổi scope, phối hợp với stakeholder, duy trì tài liệu và báo cáo tiến độ dự án.",
+                  "Thu thập, phân tích yêu cầu nghiệp vụ và chốt scope với stakeholder cho 2 sản phẩm: nhadat247 (sàn bất động sản hơn 60.000 tin đăng) và NetSpace Foto (hệ thống ảnh sự kiện ~100.000 ảnh mỗi sự kiện).",
+                  "Vận hành Scrum với sprint 2 tuần cho cả hai dự án: sprint planning, daily stand-up, sprint review demo cho stakeholder và retrospective để cải tiến quy trình sau mỗi sprint.",
+                  "Quản lý quy trình Agile trên Lark Base: Product Backlog, Product Roadmap và Epic; theo dõi sprint qua Active Sprint, Kanban và Sprint Gantt; dashboard tổng quan, goals tracker và automation tự cập nhật dữ liệu, độ ưu tiên.",
+                  "Viết user story kèm acceptance criteria, chia nhỏ thành task phát triển + kiểm thử, ước lượng story point theo thang Fibonacci; lập kế hoạch sprint dựa trên capacity của từng developer.",
+                  "Định hình các luồng sản phẩm cốt lõi và bàn giao dần theo từng sprint: tin đăng xác thực, ví điện tử và thanh toán VietQR, kiểm duyệt ảnh tự động (nhadat247); tìm ảnh bằng selfie, gói dịch vụ và thanh toán SePay (NetSpace Foto).",
+                  "Theo dõi bug (kể cả bug tái diễn), kiểm soát thay đổi scope giữa các sprint, nghiệm thu tính năng, điều phối phát hành, duy trì tài liệu và báo cáo tiến độ cho stakeholder.",
+                ],
+              },
+              {
+                label: "Lập trình (60%)",
+                items: [
+                  "Thiết kế kiến trúc một codebase Next.js + Payload CMS + PostgreSQL cho nhadat247, trang quản trị riêng có phân quyền RBAC.",
+                  "Xây ví điện tử và thanh toán VietQR: ledger idempotent cho mọi biến động số dư, chống âm số dư, trigger DB chặn ghi số dư ngoài luồng ví.",
+                  "Xử lý bất đồng bộ bằng BullMQ/Redis: kiểm duyệt ảnh tự động trước khi đăng tin, thống kê giá theo khu vực; xác thực số điện thoại / Google / SSO, 2FA TOTP và Passkey cho quản trị.",
+                  "NetSpace Foto: tìm ảnh bằng selfie với SCRFD + ArcFace qua ONNX Runtime trên CPU (không gọi API AI bên ngoài); pipeline tải ảnh presigned lên S3 + BullMQ, ảnh WebP qua imgproxy + CDN.",
+                  "Kiểm thử nhiều tầng (unit / integration / E2E / load), review code, sửa lỗi và theo dõi hiệu năng sau phát hành.",
                 ],
               },
             ],
