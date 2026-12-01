@@ -345,18 +345,27 @@ export const en = {
         period: "03/2026 – 11/2026",
         roles: [
           {
-            title: "Programming Technician + Product Owner",
+            title: "Developer + Product Owner",
             groups: [
               {
+                label: "Product Owner (40%)",
                 items: [
-                  "Gather and analyze business requirements, clarify them and agree on scope with stakeholders.",
-                  "Manage the product backlog, write user stories, prioritize features, and plan sprints following Scrum.",
-                  "Facilitate Scrum ceremonies (sprint planning, daily stand-ups, reviews, retrospectives), estimate effort, and track progress.",
-                  "Develop, integrate, and optimize frontend and backend features.",
-                  "Design databases, build APIs, and integrate third-party services.",
-                  "Perform testing and code reviews, fix bugs, and ensure product quality.",
-                  "Validate features, coordinate deployments, and monitor post-release performance.",
-                  "Manage scope changes, collaborate with stakeholders, maintain documentation, and report project progress.",
+                  "Gathered and analyzed business requirements and agreed scope with stakeholders for two products: nhadat247 (real estate marketplace with 60,000+ listings) and NetSpace Foto (event photo platform, ~100,000 photos per event).",
+                  "Ran Scrum in 2-week sprints on both projects: sprint planning, daily stand-ups, sprint reviews with stakeholder demos, and retrospectives to improve the process after each sprint.",
+                  "Ran the Agile workflow in Lark Base: Product Backlog, Product Roadmap and Epics; sprint tracking via Active Sprint, Kanban and Sprint Gantt views; overview dashboards, a goals tracker and automations that keep data and priorities up to date.",
+                  "Wrote user stories with acceptance criteria, split them into development + testing tasks, estimated story points on a Fibonacci scale, and planned sprints against each developer's capacity.",
+                  "Shaped the core product flows and delivered them in sprint-by-sprint increments: verified listings, e-wallet and VietQR payments, automated image moderation (nhadat247); selfie photo search, packages and SePay payments (NetSpace Foto).",
+                  "Tracked bugs (including recurring ones), managed scope changes between sprints, validated features, coordinated releases, maintained documentation and reported progress to stakeholders.",
+                ],
+              },
+              {
+                label: "Development (60%)",
+                items: [
+                  "Designed a single-codebase Next.js + Payload CMS + PostgreSQL architecture for nhadat247 with a custom admin panel and RBAC.",
+                  "Built the e-wallet and VietQR payments: an idempotent ledger for every balance change, negative-balance protection and a DB trigger blocking balance writes outside the wallet service.",
+                  "Async processing with BullMQ/Redis: automated image moderation before listings go live and area price statistics; phone / Google / SSO sign-in, TOTP 2FA and passkeys for the admin panel.",
+                  "NetSpace Foto: selfie search with SCRFD + ArcFace via ONNX Runtime on CPU (no external AI APIs); presigned S3 upload pipeline + BullMQ, WebP images via imgproxy + CDN.",
+                  "Multi-layer testing (unit / integration / E2E / load), code reviews, bug fixing and post-release monitoring.",
                 ],
               },
             ],
@@ -368,7 +377,7 @@ export const en = {
         period: "04/2024 – 02/2026",
         roles: [
           {
-            title: "Programming Technician",
+            title: "Developer",
             period: "06/2024 – 01/2025",
             groups: [
               {
@@ -381,7 +390,7 @@ export const en = {
             ],
           },
           {
-            title: "Programming Technician + Project Manager",
+            title: "Developer + Project Manager",
             period: "02/2025 – 02/2026",
             groups: [
               {
